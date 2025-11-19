@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="result-container">
+        <h1>🏆 Match Prediction Result</h1>
+        <h2>Winner: <span class="highlight">{{ winner }}</span></h2>
+        <p>Winning Probability: <span class="highlight">{{ probability | round(2) }}%</span></p>
+        <p>Match Cluster: <span class="highlight">{{ cluster }}</span></p>
+
+        <a href="/" class="predict-button">Predict Another Match</a>
+    </div>
+</body>
+</html>

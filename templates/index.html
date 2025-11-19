@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cricket Match Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>🏏 Cricket - IPL Match Winner Predictor</h1>
+    <form action="/predict" method="post">
+
+        <h2>Select Teams:</h2>
+        <label>Team A:</label>
+        <select name="team_a" required>
+            {% for team in teams %}
+            <option value="{{ team }}">{{ team }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Team B:</label>
+        <select name="team_b" required>
+            {% for team in teams %}
+            <option value="{{ team }}">{{ team }}</option>
+            {% endfor %}
+        </select>
+
+        <h2>Toss:</h2>
+        <label>Toss Winner:</label>
+        <select name="toss_winner" required>
+            {% for team in teams %}
+            <option value="{{ team }}">{{ team }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Toss Decision:</label>
+        <select name="toss_decision" required>
+            <option value="bat">Bat</option>
+            <option value="field">Field</option>
+        </select>
+
+        <h2>Match Details:</h2>
+        <label>Target Score:</label>
+        <input type="number" name="target" required>
+
+        <label>Current Score:</label>
+        <input type="number" name="current_score" required>
+
+        <label>Overs Remaining:</label>
+        <input type="number" step="0.1" name="overs_remaining" required>
+
+        <label>Wickets Lost:</label>
+        <input type="number" name="wickets_lost" required>
+
+        <h2>Players:</h2>
+        <label>Batsman:</label>
+        <select name="batsman" required>
+            {% for player in players %}
+            <option value="{{ player }}">{{ player }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Non-Striker:</label>
+        <select name="non_striker" required>
+            {% for player in players %}
+            <option value="{{ player }}">{{ player }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Bowler:</label>
+        <select name="bowler" required>
+            {% for bowler in bowlers %}
+            <option value="{{ bowler }}">{{ bowler }}</option>
+            {% endfor %}
+        </select>
+
+        <h2>Venue:</h2>
+        <label>Venue:</label>
+        <select name="venue" required>
+            {% for venue in venues %}
+            <option value="{{ venue }}">{{ venue }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Predict Match Winner</button>
+    </form>
+</body>
+</html>
